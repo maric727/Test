@@ -1,0 +1,87 @@
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!IsPostBack)
+        {
+            UcitajXml();
+        }
+    }
+
+    protected void btnUnesi_Click(object sender, EventArgs e)
+    {
+        string filename = Server.MapPath("ucenici.xml");
+        if (File.Exists(filename))
+        {
+            //dokument postoji
+            XmlDocument xdoc = new XmlDocument();
+            xdoc.Load(Server.MapPath("ucenici.xml"));
+
+            XmlElement ucenik = xdoc.CreateElement("ucenik");
+
+            XmlElement JMBG = xdoc.CreateElement("jmbg");
+            XmlText xmlJMBG = xdoc.CreateTextNode(tbJMBG.Text);
+
+            XmlElement ime = xdoc.CreateElement("ime");
+            XmlText xmlime = xdoc.CreateTextNode(tbIme.Text);
+
+            XmlElement prezime = xdoc.CreateElement("prezime");
+            XmlText xmlprezime = xdoc.CreateTextNode(tbPrezime.Text);
+
+            XmlElement pol = xdoc.CreateElement("pol");
+            XmlText xmlpol = xdoc.CreateTextNode(rblPol.SelectedItem.Text);
+
+            XmlElement smer = xdoc.CreateElement("smer");
+            XmlText xmlsmer = xdoc.CreateTextNode(ddlSmer.SelectedItem.Text);
+
+            XmlElement email = xdoc.CreateElement("email");
+            XmlText xmlemail = xdoc.CreateTextNode(tbEmail.Text);
+
+            JMBG.AppendChild(xmlJMBG);
+            ime.AppendChild(xmlime);
+            prezime.AppendChild(xmlprezime);
+            pol.AppendChild(xmlpol);
+            smer.AppendChild(xmlsmer);
+            email.AppendChild(xmlemail);
+
+            ucenik.AppendChild(JMBG);
+            ucenik.AppendChild(ime);
+            ucenik.AppendChild(prezime);
+            ucenik.AppendChild(pol);
+            ucenik.AppendChild(smer);
+            ucenik.AppendChild(email);
+
+            xdoc.DocumentElement.AppendChild(ucenik);
+
+            xdoc.Save(Server.MapPath("ucenici.xml"));
+            UcitajXml();
+        }
+        else
+        {
+            XmlTextWriter xtw = new XmlTextWriter(filename, System.Text.Encoding.UTF8);
+            xtw.WriteStartDocument();
+
+            xtw.WriteStartElement("ucenici");
+
+            xtw.WriteStartElement("ucenik");
+
+            xtw.WriteElementString("JMBG", tbJMBG.Text);
+            xtw.WriteElementString("ime", tbIme.Text);
+            xtw.WriteElementString("prezime", tbPrezime.Text);
+            xtw.WriteElementString("pol", rblPol.SelectedItem.Text);
+            xtw.WriteElementString("smer", ddlSmer.Text);
+            xtw.WriteElementString("email", tbEmail.Text);
+
+            xtw.WriteEndElement();
+            xtw.WriteEndElement();
+            xtw.Close();
+        }
+    }
+
+    protected void UcitajXml()
+    {
+        System.Data.DataSet ds = new System.Data.DataSet();
+        ds.ReadXml(Server.MapPath("ucenici.xml"));
+
+        GridView1.DataSource = ds;
+        GridView1.DataBind();
+    }
+}
