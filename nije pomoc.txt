@@ -1,0 +1,50 @@
+[WebService(Namespace = "http://tempuri.org/")]
+[WebServiceBinding(ConformsTo = WsiProfiles.None)]
+[System.ComponentModel.ToolboxItem(false)]
+// To allow this Web Service to be called from script, using ASP.NET AJAX, uncomment the following line. 
+// [System.Web.Script.Services.ScriptService]
+public class kalkulatorWebService : System.Web.Services.WebService
+{
+
+    [WebMethod(Description ="sabira dva broja")]
+    public int saberi(int prviBroj, int drugiBroj)
+    {
+        int rezultat = prviBroj + drugiBroj;
+        return rezultat;
+    }
+    [WebMethod]
+    public int oduzmi(int prviBroj, int drugiBroj)
+    {
+        int rezultat = prviBroj - drugiBroj;
+        return rezultat;
+    }
+    [WebMethod]
+    public int pomnozi(int prviBroj, int drugiBroj)
+    {
+        int rezultat = prviBroj * drugiBroj;
+        return rezultat;
+    }
+
+    [WebMethod(MessageName ="sabira3broja")]
+    public int saberi(int prviBroj, int drugiBroj, int treciBroj)
+    {
+        int rezultat = prviBroj + drugiBroj+treciBroj;
+        return rezultat;
+    }
+}
+
+
+
+protected void btnSaberi_Click(object sender, EventArgs e)
+{
+    kalkulatorService.kalkulatorWebServiceSoapClient klijent = new kalkulatorService.kalkulatorWebServiceSoapClient();
+    int rezultat = klijent.saberi(Convert.ToInt32(tbPrvi.Text), Convert.ToInt32(tbDrugi.Text));
+    lblRezultat.Text= rezultat.ToString();
+}
+
+protected void btnPomnozi_Click(object sender, EventArgs e)
+{
+    kalkulatorService.kalkulatorWebServiceSoapClient klijent = new kalkulatorService.kalkulatorWebServiceSoapClient();
+    int rezultat=klijent.pomnozi(Convert.ToInt32(tbPrvi.Text), Convert.ToInt32(tbDrugi.Text));
+    lblRezultat.Text = rezultat.ToString();
+}
